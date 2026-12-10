@@ -43,7 +43,11 @@ def main():
         result_ft_filter = list(ft_filter(func, values))
         if result_filter != result_ft_filter:
             count_fail_test += 1
-            print(f"{CREDGB}[FAIL]{CEND}\t:", values, func, result_filter, "!=", result_ft_filter)
+            print(
+                f"{CREDGB}[FAIL]{CEND}\t:",
+                values, func, result_filter,
+                "!=", result_ft_filter
+            )
         else:
             print(f"{CGREENBG}[OK]{CEND}\t:", result_filter, CEND)
 

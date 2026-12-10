@@ -2,7 +2,7 @@
 ft_list = ["Hello"]
 ft_tuple = ("Hello", "toto!")
 ft_set = {"Hello", "Hello", "tutu!"}
-ft_dict = {"Hello" : "titi!"}
+ft_dict = {"Hello": "titi!"}
 
 ft_list.append("World!")
 ft_tuple = ft_tuple[:1] + ("France!",)

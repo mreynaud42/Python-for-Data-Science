@@ -2,19 +2,7 @@ import sys
 
 
 def count_characters(string: str):
-    """
-    Count and display the number of characters in a string.
-
-    The function counts the total number of characters, uppercase letters,
-    lowercase letters, punctuation marks, whitespace characters, and digits.
-    It then prints the results to the standard output.
-
-    Args:
-        string (str): The text to analyze.
-
-    Returns:
-        None: The function prints the results and does not return a value.
-    """
+    """Count and display character categories in the provided text."""
     total_char: int = len(string)
     upper_letters: int = 0
     lower_letters: int = 0
@@ -43,18 +31,7 @@ def count_characters(string: str):
 
 
 def main():
-    """
-    Handle the program's main execution.
-
-    Reads the text to analyze from a command-line argument or from
-    standard input if no argument is provided. Calls count_characters()
-    to display the character statistics.
-
-    Raises:
-        AssertionError: If more than one command-line argument is provided.
-        KeyboardInterrupt: If the user interrupts the program.
-    """
-
+    """Parse command-line arguments and run character counting."""
     string: str
     try:
         assert len(sys.argv) <= 2, "more than one argument is provided"
