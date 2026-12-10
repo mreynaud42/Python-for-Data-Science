@@ -6,9 +6,10 @@ from numpy.typing import NDArray
 
 
 def ft_load(path: str) -> NDArray[np.uint8] | None:
-    ""
+    """Load an image from path, print its shape, and return its RGB array."""
     try:
-        assert isinstance(path, str), "path must be str"
+        if not isinstance(path, str):
+            raise TypeError("path must be a string")
 
         warnings.simplefilter('error', Image.DecompressionBombWarning)
         img: Image.Image = Image.open(path)
@@ -19,35 +20,13 @@ def ft_load(path: str) -> NDArray[np.uint8] | None:
         return array
 
     except (
-        AssertionError,
+        TypeError,
         FileNotFoundError,
         PermissionError,
         UnidentifiedImageError,
         IsADirectoryError,
         DecompressionBombError
     ) as e:
-        print(f"{type(e).__name__}: ft_load: {e}")
+        print(f"{type(e).__name__}: {e}")
 
     return None
-
-
-def main():
-    "main of tests"
-    tests: list[str] = [
-        "../image/landscape.jpg",
-        "../image/animal.jpeg",
-        "load_image.py",
-        "no_file",
-        "no_access.jpg",
-        "..",
-        {},
-    ]
-
-    for t in tests:
-        print(ft_load(t))
-        print("-" * 50)
-        print()
-
-
-if __name__ == "__main__":
-    main()

@@ -1,10 +1,10 @@
 import numpy as np
 from numpy.typing import NDArray
-from load_image import ft_cut_square, ft_show
+from load_image import ft_cut_square
 
 
 def rotate(path: str) -> NDArray[np.uint8] | None:
-    ""
+    """rotate the image by 90 degrees and return the new array."""
     array: NDArray[np.uint8] = ft_cut_square(path)
     if array is None:
         return None
@@ -15,17 +15,3 @@ def rotate(path: str) -> NDArray[np.uint8] | None:
     print(array)
 
     return array
-
-
-def main():
-    "main of tests"
-    array1: NDArray[np.uint8] = rotate("../image/animal.jpeg")
-    if array1 is not None:
-        ft_show(array1)
-    array2: NDArray[np.uint8] = rotate("../image/landscape.jpg")
-    if array2 is not None:
-        ft_show(array2)
-
-
-if __name__ == "__main__":
-    main()

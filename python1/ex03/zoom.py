@@ -7,15 +7,15 @@ from load_image import ft_load
 
 
 def ft_zoom(path: str) -> None:
-    ""
+    """Slice a 400x400 region from the image array."""
     try:
         array: NDArray[np.uint8] = ft_load(path)
     except (
-        AssertionError, FileNotFoundError,
+        TypeError, FileNotFoundError,
         PermissionError, IsADirectoryError,
         UnidentifiedImageError, DecompressionBombError
     ) as e:
-        print(f"{type(e).__name__}: ft_load: {e}")
+        print(f"{type(e).__name__}: {e}")
         return None
 
     print(array)
@@ -36,15 +36,5 @@ def ft_zoom(path: str) -> None:
         plt.imshow(array, cmap="gray")
         plt.show()
     except (TypeError, IndexError, OSError, MemoryError) as e:
-        print(f"{type(e).__name__}: ft_zoom: {e}")
+        print(f"{type(e).__name__}: {e}")
         return None
-
-
-def main():
-    "main of tests"
-    ft_zoom("../image/animal.jpeg")
-    ft_zoom("../image/landscape.jpg")
-
-
-if __name__ == "__main__":
-    main()

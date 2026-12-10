@@ -5,8 +5,9 @@ from numpy.typing import NDArray
 
 
 def ft_load(path: str) -> NDArray[np.uint8]:
-    ""
-    assert isinstance(path, str), "path must be str"
+    """Load an image from path, print its shape, and return its RGB array."""
+    if not isinstance(path, str):
+        raise TypeError("path must be a string")
 
     warnings.simplefilter('error', Image.DecompressionBombWarning)
     img: Image.Image = Image.open(path)

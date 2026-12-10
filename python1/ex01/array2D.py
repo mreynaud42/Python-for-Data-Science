@@ -1,11 +1,15 @@
 
 def slice_me(family: list, start: int, end: int) -> list:
-    ""
+    """Print the shape of a 2D array, slice it, print new shape and return."""
     try:
-        assert isinstance(family, list), "family must be lists"
-        assert isinstance(start, int), "start must be int"
-        assert isinstance(end, int), "end must be int"
-        assert len(family) != 0, "family must contain at least one element"
+        if not isinstance(family, list):
+            raise TypeError("family must be a list")
+        if not isinstance(start, int):
+            raise TypeError("start must be an integer")
+        if not isinstance(end, int):
+            raise TypeError("end must be an integer")
+        if len(family) == 0:
+            raise TypeError("family must contain at least one element")
 
         result: list = family[start:end]
         assert len(result) != 0, "result contains no elements"
@@ -14,26 +18,7 @@ def slice_me(family: list, start: int, end: int) -> list:
 
         return result
 
-    except AssertionError as e:
-        print("AssertionError: slice_me:", e)
-    except TypeError as e:
-        print("TypeError: slice_me:", e)
+    except (AssertionError, TypeError) as e:
+        print(f"{type(e).__name__}: {e}")
 
     return []
-
-
-def main():
-    "main of tests"
-    family = [
-        [1.80, 78.4],
-        [2.15, 102.7],
-        [2.10, 98.5],
-        [1.88, 75.2]
-    ]
-
-    print(slice_me(family, 0, 2))
-    print(slice_me(family, 1, -2))
-
-
-if __name__ == "__main__":
-    main()
