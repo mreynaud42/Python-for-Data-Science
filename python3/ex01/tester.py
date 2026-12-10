@@ -1,18 +1,31 @@
 from S1E7 import Baratheon, Lannister
 
-Robert = Baratheon("Robert")
-print(Robert.__dict__)
-print(Robert.__str__)
-print(Robert.__repr__)
-print(Robert.is_alive)
-Robert.die()
-print(Robert.is_alive)
-print(Robert.__doc__)
-print("---")
-Cersei = Lannister("Cersei")
-print(Cersei.__dict__)
-print(Cersei.__str__)
-print(Cersei.is_alive)
-print("---")
-Jaine = Lannister.create_lannister("Jaine", True)
-print(f"Name : {Jaine.first_name, type(Jaine).__name__}, Alive : {Jaine.is_alive}")
+
+def main() -> None:
+    """Test Baratheon and Lannister classes."""
+    try:
+        robert = Baratheon("Robert")
+        print(robert.__dict__)
+        print(robert.__str__)
+        print(robert.__repr__)
+        print(robert.is_alive)
+        robert.die()
+        print(robert.is_alive)
+        print(robert.__doc__)
+        print("---")
+        cersei = Lannister("Cersei")
+        print(cersei.__dict__)
+        print(cersei.__str__)
+        print(cersei.is_alive)
+        print("---")
+        jaime = Lannister.create_lannister("Jaine", True)
+        print(
+            f"Name : {jaime.first_name, type(jaime).__name__}, "
+            f"Alive : {jaime.is_alive}"
+        )
+    except Exception as error:
+        print(f"Error: {error}")
+
+
+if __name__ == "__main__":
+    main()

@@ -2,20 +2,22 @@ from abc import ABC, abstractmethod
 
 
 class Character(ABC):
-    """Your docstring for Class"""
+    """Abstract base class representing a character."""
 
+    @abstractmethod
     def __init__(self, first_name: str, is_alive: bool = True):
-        ""
+        """Initialize a Character with a first name and health state."""
         self.first_name = first_name
         self.is_alive = is_alive
 
-    @abstractmethod
     def die(self):
-        pass
+        """Change the health state of the character to dead."""
+        self.is_alive = False
 
 
 class Stark(Character):
-    """Your docstring for Class"""
-    def die(self):
-        ""
-        self.is_alive = False
+    """Class representing a member of House Stark."""
+
+    def __init__(self, first_name: str, is_alive: bool = True):
+        """Initialize a Stark character."""
+        super().__init__(first_name, is_alive)
