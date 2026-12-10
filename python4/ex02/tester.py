@@ -1,14 +1,26 @@
 from callLimit import callLimit
 
 
-@callLimit(3)
-def f():
-    print ("f()")
+def main() -> None:
+    """Test the callLimit decorator."""
+    try:
 
-@callLimit(1)
-def g():
-    print ("g()")
+        @callLimit(3)
+        def f() -> None:
+            """Print f()."""
+            print("f()")
 
-for i in range(3):
-    f()
-    g()
+        @callLimit(1)
+        def g() -> None:
+            """Print g()."""
+            print("g()")
+
+        for _ in range(3):
+            f()
+            g()
+    except Exception as error:
+        print(f"Error: {error}")
+
+
+if __name__ == "__main__":
+    main()
