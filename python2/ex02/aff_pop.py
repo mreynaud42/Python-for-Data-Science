@@ -4,7 +4,7 @@ from matplotlib.ticker import FuncFormatter
 
 
 def convert_population(value: str):
-    ""
+    """Convert a population string with suffix (k, M, B) into an integer."""
     if value == "":
         return 0
 
@@ -22,8 +22,9 @@ def convert_population(value: str):
 
     return int(float(value) * multiplier)
 
+
 def format_population(value, position):
-    ""
+    """Format a numeric population value into a compact string (k, M, B)."""
     if value >= 1_000_000_000:
         return f"{value / 1_000_000_000:.1f}B"
     elif value >= 1_000_000:
@@ -32,13 +33,14 @@ def format_population(value, position):
         return f"{value / 1_000:.1f}k"
     return str(int(value))
 
+
 def graph_pop(path: str, countries: list):
-    ""
+    """Load population CSV data and plot projections up to 2050."""
     try:
         assert isinstance(path, str), "path must be str"
         assert isinstance(countries, list), "countries must be str"
-    except(AssertionError) as e:
-        print(f"{type(e).__name__}: load: {e}")
+    except AssertionError as e:
+        print(f"{type(e).__name__}: {e}")
         return None
 
     data = load(path)
@@ -55,8 +57,8 @@ def graph_pop(path: str, countries: list):
             country_data = list(map(convert_population, country_data))
             country_data = country_data[:len(years)]
             plt.plot(years, country_data, label=country)
-    except(KeyError) as e:
-        print(f"{type(e).__name__}: load: {e}")
+    except KeyError as e:
+        print(f"{type(e).__name__}: {e}")
         return None
 
     try:
@@ -72,17 +74,6 @@ def graph_pop(path: str, countries: list):
         plt.legend()
 
         plt.show()
-    except(ValueError, TypeError) as e:
-            print(f"{type(e).__name__}: load: {e}")
-            return None
-
-def main():
-    "main of tests"
-    path: str = "../data/population_total.csv"
-    countries: str = ["France", "Belgium"]
-
-    print(graph_pop(path, countries))
-
-
-if __name__ == "__main__":
-    main()
+    except (ValueError, TypeError) as e:
+        print(f"{type(e).__name__}: {e}")
+        return None

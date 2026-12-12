@@ -1,8 +1,9 @@
 from load_csv import load
 import matplotlib.pyplot as plt
 
+
 def convert_population(value: str):
-    ""
+    """Convert a population string with suffix (k, M, B) into an integer."""
     if value == "":
         return 0
 
@@ -22,13 +23,13 @@ def convert_population(value: str):
 
 
 def projection_of_life_expectancy(path_ippgpia: str, path_ley: str, year: str):
-    ""
+    """Plot life expectancy against GDP per capita for a given year."""
     try:
         assert isinstance(path_ippgpia, str), "path must be str"
         assert isinstance(path_ley, str), "path must be str"
         assert isinstance(year, str), "year must be str"
-    except(AssertionError) as e:
-        print(f"{type(e).__name__}: load: {e}")
+    except AssertionError as e:
+        print(f"{type(e).__name__}: {e}")
         return None
 
     ippgpia = load(path_ippgpia)
@@ -48,18 +49,6 @@ def projection_of_life_expectancy(path_ippgpia: str, path_ley: str, year: str):
         plt.ylabel("Life Expectancy")
 
         plt.show()
-    except(ValueError, TypeError) as e:
-            print(f"{type(e).__name__}: load: {e}")
-            return None
-
-def main():
-    "main of tests"
-    path1: str = "../data/income_per_person_gdppercapita_ppp_inflation_adjusted.csv"
-    path2: str = "../data/life_expectancy_years.csv"
-    year: str = "1900"
-
-    projection_of_life_expectancy(path1, path2, year)
-
-
-if __name__ == "__main__":
-    main()
+    except (ValueError, TypeError) as e:
+        print(f"{type(e).__name__}: {e}")
+        return None

@@ -1,13 +1,14 @@
 from load_csv import load
 import matplotlib.pyplot as plt
 
+
 def graph_country(path: str, country: str) -> None:
-    ""
+    """Load life expectancy data and plot projections for a given country."""
     try:
         assert isinstance(path, str), "path must be str"
         assert isinstance(country, str), "country must be str"
-    except(AssertionError) as e:
-        print(f"{type(e).__name__}: load: {e}")
+    except AssertionError as e:
+        print(f"{type(e).__name__}: {e}")
         return None
 
     data = load(path)
@@ -19,8 +20,8 @@ def graph_country(path: str, country: str) -> None:
     data = data.set_index("country")
     try:
         country_data = data.loc[country]
-    except(KeyError) as e:
-        print(f"{type(e).__name__}: load: {e}")
+    except KeyError as e:
+        print(f"{type(e).__name__}: {e}")
         return None
 
     try:
@@ -32,17 +33,6 @@ def graph_country(path: str, country: str) -> None:
         plt.ylabel("Life expectancy")
 
         plt.show()
-    except(ValueError, TypeError) as e:
-            print(f"{type(e).__name__}: load: {e}")
-            return None
-
-def main():
-    "main of tests"
-    path: str = "../data/life_expectancy_years.csv"
-    country: str = "France"
-
-    print(graph_country(path, country))
-
-
-if __name__ == "__main__":
-    main()
+    except (ValueError, TypeError) as e:
+        print(f"{type(e).__name__}: {e}")
+        return None
